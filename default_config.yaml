@@ -1,0 +1,7 @@
+enabled: true
+min_solution_confidence: 0.7
+max_skills_per_session: 5
+cooldown_turns: 3
+skip_if_existing_non_plugin_skill: true
+min_conversation_chars: 400
+synthesis_model: ""
