@@ -52,7 +52,7 @@
                     </div>
                     <div class="field-control">
                         <label class="toggle">
-                            <input type="checkbox" x-model="$store.pluginSettingsPrototype.settings.enabled" />
+                            <input type="checkbox" x-model="config.enabled" />
                             <span class="toggler"></span>
                         </label>
                     </div>
@@ -69,9 +69,9 @@
                     </div>
                     <div class="field-control">
                         <input type="range" min="0" max="1" step="0.05"
-                               x-model.number="$store.pluginSettingsPrototype.settings.min_solution_confidence" />
+                               x-model.number="config.min_solution_confidence" />
                         <span class="range-value"
-                              x-text="$store.pluginSettingsPrototype.settings.min_solution_confidence"></span>
+                              x-text="config.min_solution_confidence"></span>
                     </div>
                 </div>
 
@@ -85,7 +85,7 @@
                     </div>
                     <div class="field-control">
                         <input type="number" min="0" max="100" step="1"
-                               x-model.number="$store.pluginSettingsPrototype.settings.max_skills_per_session" />
+                               x-model.number="config.max_skills_per_session" />
                     </div>
                 </div>
 
@@ -99,7 +99,7 @@
                     </div>
                     <div class="field-control">
                         <input type="number" min="0" max="50" step="1"
-                               x-model.number="$store.pluginSettingsPrototype.settings.cooldown_turns" />
+                               x-model.number="config.cooldown_turns" />
                     </div>
                 </div>
 
@@ -115,7 +115,7 @@
                     <div class="field-control">
                         <label class="toggle">
                             <input type="checkbox"
-                                   x-model="$store.pluginSettingsPrototype.settings.skip_if_existing_non_plugin_skill" />
+                                   x-model="config.skip_if_existing_non_plugin_skill" />
                             <span class="toggler"></span>
                         </label>
                     </div>
@@ -132,7 +132,7 @@
                     </div>
                     <div class="field-control">
                         <input type="number" min="0" max="100000" step="50"
-                               x-model.number="$store.pluginSettingsPrototype.settings.min_conversation_chars" />
+                               x-model.number="config.min_conversation_chars" />
                     </div>
                 </div>
 
@@ -160,7 +160,7 @@
                     </div>
                     <div class="field-control">
                         <input type="text"
-                               x-model="$store.pluginSettingsPrototype.settings.synthesis_model"
+                               x-model="config.synthesis_model"
                                placeholder="(use utility model)" />
                     </div>
                 </div>
