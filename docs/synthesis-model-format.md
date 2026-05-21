@@ -2,7 +2,7 @@
 
 ## Format
 
-**Type:** plain string (bare model name)
+**Type:** plain string (model identifier accepted by the active provider / proxy)
 
 **Source of truth:** `extensions/python/monologue_end/_50_synthesize_skill.py`
 → `call_synthesis_model()` lines 328–359.
@@ -36,6 +36,34 @@ This means:
 - **API base / credentials are inherited** — no need to re-specify them.
 - **Only the model identifier changes.**
 
+## What counts as a valid value?
+
+The value must be whatever the active provider / proxy accepts in the `model`
+field.
+
+That may be:
+
+- a bare foundation-model name like `gpt-4o-mini`
+- a provider-routed or proxy-routed identifier like `cx/gpt-5.4`
+- a local model identifier like `llama3.1:8b`
+
+So the practical rule is:
+
+> Set `synthesis_model` to the exact model identifier your active model endpoint accepts.
+
+## Proxy-specific identifiers
+
+In some LiteLLM deployments, the routable model name includes a namespace or
+route prefix. That is valid if the proxy itself treats it as the real model id.
+
+This environment was live-validated with:
+
+```json
+"synthesis_model": "cx/gpt-5.4"
+```
+
+The model accepted that identifier and returned a valid synthesis response.
+
 ## Empty default (`""`)
 
 When `synthesis_model` is empty (the default), the extension calls
@@ -51,18 +79,19 @@ model selection.
 
 ## Examples
 
-| Use case                                          | `synthesis_model` value             |
-|---------------------------------------------------|-------------------------------------|
+| Use case                                           | `synthesis_model` value             |
+|----------------------------------------------------|-------------------------------------|
 | Use the active utility model (recommended default) | `""`                                |
-| Override to a cheaper OpenAI model                | `"gpt-4o-mini"`                     |
-| Override to a cheaper Anthropic model             | `"claude-3-5-haiku-20241022"`       |
-| Override to a Groq model                          | `"llama-3.1-70b-versatile"`         |
-| Override to a local Ollama model                  | `"llama3.1:8b"`                     |
+| Override to a proxy-routed model id                | `"cx/gpt-5.4"`                      |
+| Override to a cheaper OpenAI model                 | `"gpt-4o-mini"`                     |
+| Override to a cheaper Anthropic model              | `"claude-3-5-haiku-20241022"`       |
+| Override to a Groq model                           | `"llama-3.1-70b-versatile"`         |
+| Override to a local Ollama model                   | `"llama3.1:8b"`                     |
 
 The model name must be valid for the **provider already configured as the
-utility model**. If your utility model is OpenAI, `synthesis_model` must be an
-OpenAI-compatible model name (or a name that LiteLLM can route through that
-provider).
+utility model**. If your utility model is routed through LiteLLM or another
+proxy, `synthesis_model` may be a proxy-specific identifier rather than a bare
+foundation-model name.
 
 ## Why a single text field instead of structured (provider/model/api_key)?
 
@@ -75,6 +104,8 @@ shape would imply capabilities the call site does not have.
 ## Recommendation
 
 Leave `synthesis_model` empty unless you have a specific reason to use a
-different model for skill synthesis (e.g. the utility model is too expensive
-for frequent synthesis calls, or a smaller model produces better-formatted
-skill markdown for your workload).
+separate model for skill synthesis.
+
+If you do override it, use the exact identifier your active provider / proxy
+expects at the `model` field — including any route prefix, if that is how the
+proxy exposes the model.
